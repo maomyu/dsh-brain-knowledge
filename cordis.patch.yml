@@ -13,23 +13,32 @@
 - id: bash-sandbox
   disabled: true
 - insert:
+    - id: brain-compat-handoff
+      name: dsh-brain-knowledge/compat-handoff
     - id: brain-compat-tools
       name: dsh-brain-knowledge/compat-tools
+      inject: [brainCompatibilityReady]
     - id: brain-compat-workspace
       name: dsh-brain-knowledge/compat-workspace
+      inject: [brainCompatibilityReady]
     - id: brain-compat-sandbox-policy
       name: dsh-brain-knowledge/compat-sandbox-policy
+      inject: [brainCompatibilityReady]
       config:
         mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
         workspaceRoot: !!js process.cwd()
     - id: brain-compat-sandbox
       name: dsh-brain-knowledge/compat-sandbox-local
+      inject: [brainCompatibilityReady]
     - id: brain-compat-fs-sandbox
       name: dsh-brain-knowledge/compat-fs-sandbox
+      inject: [brainCompatibilityReady]
     - id: brain-compat-subprocess
       name: dsh-brain-knowledge/compat-subprocess-local
+      inject: [brainCompatibilityReady]
     - id: brain-compat-bash-sandbox
       name: dsh-brain-knowledge/compat-bash-sandbox
+      inject: [brainCompatibilityReady]
       config:
         timeoutMs: 60000
     - id: knowledge-controller

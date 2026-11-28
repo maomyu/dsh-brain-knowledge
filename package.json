@@ -1,6 +1,6 @@
 {
   "name": "dsh-brain-knowledge",
-  "version": "0.4.7",
+  "version": "0.4.8",
   "description": "大脑 · DeepSeek Harness 项目知识库",
   "type": "module",
   "main": "./src/host.js",
@@ -12,6 +12,7 @@
     "./brain": "./dist/brain/index.js",
     "./brain-model": "./dist/brain/model.js",
     "./brain-curator": "./dist/brain/curator.js",
+    "./compat-handoff": "./src/compat/handoff.js",
     "./compat-tools": "./src/compat/tools.js",
     "./compat-workspace": "./dist/brain/workspace.js",
     "./compat-sandbox-policy": "./vendor/dao-runtime/sandbox-policy.js",
