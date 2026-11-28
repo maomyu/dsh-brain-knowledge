@@ -11,7 +11,11 @@ const result = await build({
   outdir: 'dist',
   platform: 'browser',
   target: 'es2022',
-  minify: process.env.BRAIN_BENCH_UNMINIFIED !== '1',
+  // Keep JS minified, but not CSS-module names: minified local names (.vr, .md, .t …) are
+  // global in the shared page and clash with other plugins. Readable local names carry the file name.
+  minifyWhitespace: process.env.BRAIN_BENCH_UNMINIFIED !== '1',
+  minifySyntax: process.env.BRAIN_BENCH_UNMINIFIED !== '1',
+  minifyIdentifiers: false,
   keepNames: true,
   external: ['react', 'react-dom'],
   loader: { '.css': 'text', '.module.css': 'local-css' },
